@@ -1,0 +1,1219 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resolvia | Incident Intelligence</title>
+
+<style>
+:root {
+    --bg: #080e1b;
+    --sidebar: #0c1424;
+    --panel: #111d30;
+    --panel2: #0d1728;
+    --border: #263750;
+    --text: #edf3ff;
+    --muted: #91a2bb;
+    --accent: #62e2ce;
+    --green: #8ce8b2;
+    --red: #ff938b;
+    --yellow: #f4ce82;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+button, input, textarea { font: inherit; }
+button { cursor: pointer; }
+
+.app { display: flex; min-height: 100vh; }
+
+.sidebar {
+    width: 245px;
+    flex-shrink: 0;
+    background: var(--sidebar);
+    border-right: 1px solid var(--border);
+    padding: 25px 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+.brand {
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: var(--accent);
+    padding: 0 13px;
+}
+
+.brand-sub {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 14px 30px;
+}
+
+.nav-label {
+    color: #647791;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    padding: 15px 13px 10px;
+}
+
+.nav-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 13px;
+    margin-bottom: 5px;
+    color: #aabbd0;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    text-align: left;
+    font-size: 13px;
+    transition: .2s;
+}
+
+.nav-btn:hover, .nav-btn.active {
+    color: var(--accent);
+    background: #62e2ce12;
+    border-color: #62e2ce25;
+}
+
+.nav-icon { width: 20px; font-size: 17px; text-align: center; }
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding: 16px 12px 0;
+    border-top: 1px solid var(--border);
+}
+
+.sidebar-bottom p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.sidebar-bottom strong { color: var(--accent); }
+
+.main-area { flex: 1; min-width: 0; }
+
+.topbar {
+    height: 70px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 35px;
+    background: #0a1120;
+}
+
+.topbar-title { font-size: 14px; font-weight: 650; }
+
+.top-status {
+    color: var(--green);
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 10px var(--green);
+}
+
+.content {
+    max-width: 1450px;
+    margin: auto;
+    padding: 35px;
+}
+
+.page { display: none; }
+.page.active { display: block; }
+
+.eyebrow {
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.page-title {
+    font-size: clamp(25px, 3vw, 34px);
+    letter-spacing: -1px;
+    margin-bottom: 9px;
+}
+
+.page-description {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+    max-width: 720px;
+    margin-bottom: 28px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.card {
+    background: linear-gradient(145deg, #142139, #10192a);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 21px;
+    min-width: 0;
+}
+
+.stat-label { color: var(--muted); font-size: 12px; }
+.stat-number { font-size: 30px; font-weight: 750; margin: 13px 0 5px; }
+.stat-note { color: #7588a3; font-size: 11px; }
+
+.card-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+    background: #62e2ce14;
+    color: var(--accent);
+    font-size: 18px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.section-heading h2 { font-size: 17px; }
+
+.panel {
+    background: linear-gradient(145deg, #142139, #10192a);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    min-width: 0;
+    margin-bottom: 20px;
+}
+
+.two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.activity-empty {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+    padding: 15px 0;
+}
+
+.activity-item {
+    padding: 13px 0;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+}
+
+.activity-item:last-child { border-bottom: none; }
+.activity-item strong { font-size: 13px; display: block; margin-bottom: 5px; }
+.activity-item span { font-size: 11px; color: var(--muted); }
+
+.primary-btn {
+    background: var(--accent);
+    color: #071b1c;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 17px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.primary-btn:hover { background: #8af2e3; }
+.primary-btn:disabled { opacity: .6; cursor: wait; }
+
+.secondary-btn {
+    padding: 10px 13px;
+    background: #1b2a40;
+    border: 1px solid #344a67;
+    color: #c8d8ed;
+    border-radius: 8px;
+    font-size: 11px;
+}
+
+.secondary-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+.danger-btn {
+    background: #391e2a;
+    border: 1px solid #754052;
+    color: #ffb0ae;
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-size: 11px;
+}
+
+.form-layout {
+    display: grid;
+    grid-template-columns: minmax(290px, .85fr) minmax(0, 1.15fr);
+    gap: 20px;
+    align-items: start;
+}
+
+.panel-title {
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.panel-description {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.tag {
+    font-size: 10px;
+    color: var(--accent);
+    border: 1px solid #62e2ce55;
+    background: #62e2ce10;
+    padding: 6px 9px;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+
+label {
+    display: block;
+    margin: 18px 0 8px;
+    color: #c7d4e7;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 13px;
+    background: var(--panel2);
+    color: var(--text);
+    border: 1px solid #30435f;
+    border-radius: 8px;
+    font-size: 13px;
+    outline: none;
+    transition: .2s;
+}
+
+input:focus, textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px #62e2ce15;
+}
+
+input::placeholder, textarea::placeholder { color: #667992; }
+
+textarea { min-height: 145px; resize: vertical; line-height: 1.6; }
+
+.form-actions { display: flex; gap: 9px; margin-top: 20px; }
+.form-actions button { flex: 1; }
+
+.message {
+    color: var(--red);
+    font-size: 12px;
+    line-height: 1.6;
+    margin-top: 12px;
+}
+
+.analysis-box {
+    min-height: 360px;
+    max-height: 650px;
+    overflow: auto;
+    padding: 17px;
+    background: #0b1424;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    color: #d5e0f0;
+    font-size: 12px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.placeholder {
+    min-height: 320px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--muted);
+    padding: 20px;
+}
+
+.placeholder strong { color: #dce8f8; font-size: 15px; margin: 12px 0 7px; }
+.placeholder p { font-size: 12px; line-height: 1.7; max-width: 300px; }
+.placeholder-icon { font-size: 34px; color: var(--accent); }
+
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 13px;
+}
+
+.small-muted { color: var(--muted); font-size: 11px; }
+
+.history-list { display: flex; flex-direction: column; gap: 12px; }
+
+.history-entry {
+    border: 1px solid var(--border);
+    background: #0d1728;
+    border-radius: 10px;
+    padding: 17px;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    align-items: center;
+}
+
+.history-entry h3 { font-size: 14px; margin-bottom: 6px; }
+.history-entry p { color: var(--muted); font-size: 11px; line-height: 1.6; }
+
+.entry-actions { display: flex; gap: 7px; flex-shrink: 0; }
+
+.status-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+}
+
+.status-row:last-child { border: none; }
+.status-value { color: var(--muted); font-size: 12px; }
+.good { color: var(--green); }
+.bad { color: var(--red); }
+
+.memory-card {
+    border: 1px solid var(--border);
+    background: #0d1728;
+    border-radius: 10px;
+    padding: 18px;
+    margin-bottom: 12px;
+}
+
+.memory-card h3 { font-size: 14px; margin-bottom: 8px; }
+.memory-card p { font-size: 12px; color: var(--muted); line-height: 1.7; }
+
+.info-note {
+    background: #62e2ce0d;
+    border: 1px solid #62e2ce35;
+    border-radius: 10px;
+    padding: 16px;
+    color: #b9d8d6;
+    font-size: 12px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.playbook-text {
+    background: #0b1424;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 18px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    color: #d5e0f0;
+    font-size: 12px;
+    line-height: 1.8;
+    max-height: 550px;
+    overflow: auto;
+}
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 20px;
+    text-align: center;
+    color: #71829b;
+    font-size: 10px;
+}
+
+.mobile-brand { display: none; }
+
+@media(max-width: 1050px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .form-layout { grid-template-columns: 1fr; }
+}
+
+@media(max-width: 720px) {
+    .app { display: block; }
+    .sidebar {
+        width: 100%;
+        padding: 12px;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+    .brand { font-size: 23px; }
+    .brand-sub, .nav-label, .sidebar-bottom { display: none; }
+    .nav-list {
+        display: flex;
+        overflow-x: auto;
+        gap: 5px;
+        padding-top: 12px;
+    }
+    .nav-btn {
+        width: auto;
+        flex-shrink: 0;
+        margin: 0;
+        padding: 10px;
+        font-size: 11px;
+    }
+    .nav-icon { width: auto; }
+    .topbar { height: 52px; padding: 0 16px; }
+    .content { padding: 23px 15px; }
+    .two-col { grid-template-columns: 1fr; }
+}
+
+@media(max-width: 450px) {
+    .grid { grid-template-columns: 1fr 1fr; gap: 9px; }
+    .card { padding: 14px; }
+    .stat-number { font-size: 24px; }
+    .history-entry { align-items: flex-start; flex-direction: column; }
+    .entry-actions { flex-wrap: wrap; }
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<aside class="sidebar">
+    <div class="brand">Resolvia.</div>
+    <div class="brand-sub">Incident intelligence</div>
+
+    <div class="nav-label">WORKSPACE</div>
+    <nav class="nav-list">
+        <button class="nav-btn active" data-page="overview"><span class="nav-icon">▦</span> Overview</button>
+        <button class="nav-btn" data-page="analyze"><span class="nav-icon">⌕</span> Analyze Incident</button>
+        <button class="nav-btn" data-page="history"><span class="nav-icon">◷</span> Incident History</button>
+        <button class="nav-btn" data-page="memory"><span class="nav-icon">◈</span> Hindsight Memory</button>
+        <button class="nav-btn" data-page="playbooks"><span class="nav-icon">☷</span> Resolution Playbooks</button>
+        <button class="nav-btn" data-page="system"><span class="nav-icon">⌁</span> System Status</button>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <p><strong>Resolvia AI</strong><br>
+        Remember every failure.<br>
+        Learn from every fix.</p>
+    </div>
+</aside>
+
+<div class="main-area">
+
+<header class="topbar">
+    <div class="topbar-title" id="topbarTitle">Overview</div>
+    <div class="top-status"><span class="dot" id="headerDot"></span><span id="headerStatus">Checking system...</span></div>
+</header>
+
+<main class="content">
+
+<section class="page active" id="page-overview">
+    <div class="eyebrow">AI-powered incident intelligence</div>
+    <h1 class="page-title">Welcome to Resolvia.</h1>
+    <p class="page-description">
+        Every incident holds a lesson. Analyze failures, learn from historical
+        investigations and make smarter incident response decisions.
+    </p>
+
+    <div class="grid">
+        <div class="card">
+            <div class="card-icon">▤</div>
+            <div class="stat-label">Total analyzed</div>
+            <div class="stat-number" id="totalCount">0</div>
+            <div class="stat-note">Saved in this browser</div>
+        </div>
+        <div class="card">
+            <div class="card-icon">◈</div>
+            <div class="stat-label">Memory-assisted</div>
+            <div class="stat-number" id="memoryCount">0</div>
+            <div class="stat-note">Analyses showing recalled context</div>
+        </div>
+        <div class="card">
+            <div class="card-icon">✓</div>
+            <div class="stat-label">Services observed</div>
+            <div class="stat-number" id="serviceCount">0</div>
+            <div class="stat-note">Unique services analyzed</div>
+        </div>
+        <div class="card">
+            <div class="card-icon">⌁</div>
+            <div class="stat-label">Backend</div>
+            <div class="stat-number" id="backendCount" style="font-size:19px">Checking</div>
+            <div class="stat-note" id="backendNote">Spring Boot health check</div>
+        </div>
+    </div>
+
+    <div class="two-col">
+        <div class="panel">
+            <div class="section-heading">
+                <h2>Recent incidents</h2>
+                <button class="secondary-btn" data-go="history">View all</button>
+            </div>
+            <div id="recentActivity" class="activity-empty">
+                No incidents saved yet. Analyze your first incident to get started.
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="section-heading"><h2>Quick actions</h2></div>
+            <p class="panel-description">Start an investigation or explore previous findings.</p>
+            <button class="primary-btn" data-go="analyze">＋ Analyze a new incident</button>
+            <br><br>
+            <button class="secondary-btn" data-go="memory">Explore Hindsight memory →</button>
+            <br><br>
+            <button class="secondary-btn" data-go="playbooks">View resolution playbooks →</button>
+        </div>
+    </div>
+</section>
+
+<section class="page" id="page-analyze">
+    <div class="eyebrow">Investigation workspace</div>
+    <h1 class="page-title">Analyze an incident.</h1>
+    <p class="page-description">
+        Describe the incident. Resolvia retrieves relevant historical context
+        and combines it with AI analysis to recommend investigation steps.
+    </p>
+
+    <div class="form-layout">
+        <div class="panel">
+            <div class="section-heading">
+                <h2>Report an Incident</h2>
+                <button type="button" class="secondary-btn" id="newReportButton">＋ NEW REPORT</button>
+            </div>
+
+            <form id="incidentForm">
+                <label for="service">Affected Service</label>
+                <input id="service" type="text" placeholder="e.g. Payment Service" required>
+
+                <label for="error">Error Message</label>
+                <input id="error" type="text" placeholder="e.g. Database connection timeout" required>
+
+                <label for="description">Incident Description</label>
+                <textarea id="description" placeholder="Describe the symptoms, impact and what happened..." required></textarea>
+
+                <div class="form-actions">
+                    <button type="submit" class="primary-btn" id="analyzeButton">Analyze Incident →</button>
+                    <button type="button" class="secondary-btn" id="sampleButton">Try sample</button>
+                </div>
+                <p class="message" id="message" role="alert"></p>
+            </form>
+        </div>
+
+        <div class="panel">
+            <div class="section-heading">
+                <h2>AI Incident Analysis</h2>
+                <span class="tag">GROQ + HINDSIGHT</span>
+            </div>
+
+            <div id="result" class="placeholder" aria-live="polite">
+                <div class="placeholder-icon">✧</div>
+                <strong>Ready to investigate</strong>
+                <p>Submit an incident to receive AI analysis, historical context and recommended investigation steps.</p>
+            </div>
+
+            <div class="toolbar">
+                <span class="small-muted" id="analysisStatus">Awaiting incident report</span>
+                <button class="secondary-btn" id="copyButton" disabled>Copy analysis</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="page" id="page-history">
+    <div class="eyebrow">Investigation records</div>
+    <h1 class="page-title">Incident history.</h1>
+    <p class="page-description">
+        Revisit analyses saved in this browser. These records are separate from
+        the long-term memory stored by Hindsight.
+    </p>
+    <div class="panel">
+        <div class="section-heading">
+            <h2>Saved incidents</h2>
+            <button class="danger-btn" id="clearHistoryButton">Clear browser history</button>
+        </div>
+        <div class="history-list" id="historyList">
+            <div class="activity-empty">No saved incidents yet.</div>
+        </div>
+    </div>
+</section>
+
+<section class="page" id="page-memory">
+    <div class="eyebrow">Long-term learning</div>
+    <h1 class="page-title">Hindsight Memory.</h1>
+    <p class="page-description">
+        Resolvia uses Hindsight to recall previous incident knowledge and
+        provide context-aware analysis for new problems.
+    </p>
+
+    <div class="info-note">
+        <strong>How memory works:</strong> When an incident is submitted,
+        Resolvia first retrieves relevant memories from Hindsight. The retrieved
+        context is passed to Groq for analysis. The new incident and its analysis
+        are then retained for future recall.
+    </div>
+
+    <div class="panel">
+        <div class="section-heading">
+            <h2>Memory-assisted analyses</h2>
+            <span class="tag">BASED ON SAVED RESULTS</span>
+        </div>
+        <p class="panel-description">
+            These are browser-saved analyses whose output appears to contain
+            historical memory context. This is a demonstration of recalled
+            context, not a direct listing of every record in the Hindsight bank.
+        </p>
+        <div id="memoryList">
+            <div class="activity-empty">No memory-assisted analyses saved yet. Submit a related incident to test memory recall.</div>
+        </div>
+    </div>
+</section>
+
+<section class="page" id="page-playbooks">
+    <div class="eyebrow">Recovery guidance</div>
+    <h1 class="page-title">Resolution playbooks.</h1>
+    <p class="page-description">
+        Review suggested resolution actions extracted from your latest saved AI analysis.
+        Recommendations must be verified before being applied.
+    </p>
+
+    <div class="info-note">
+        These are AI-generated recommendations, not executed fixes.
+        Confirm the root cause and assess operational risks before changing production systems.
+    </div>
+
+    <div class="panel">
+        <div class="section-heading">
+            <h2>Suggested resolutions</h2>
+            <button class="secondary-btn" id="copyPlaybookButton" disabled>Copy playbook</button>
+        </div>
+        <div id="playbookContent" class="placeholder">
+            <div class="placeholder-icon">☷</div>
+            <strong>No playbook available yet</strong>
+            <p>Analyze an incident to extract its suggested resolutions here.</p>
+        </div>
+    </div>
+</section>
+
+<section class="page" id="page-system">
+    <div class="eyebrow">Application health</div>
+    <h1 class="page-title">System status.</h1>
+    <p class="page-description">
+        Check the availability of the Resolvia backend and review the connected
+        AI and memory services.
+    </p>
+
+    <div class="panel">
+        <div class="section-heading">
+            <h2>Service connections</h2>
+            <button class="primary-btn" id="refreshStatusButton">Refresh status</button>
+        </div>
+
+        <div class="status-row">
+            <span>Resolvia Spring Boot backend</span>
+            <strong class="status-value" id="backendStatus">Checking...</strong>
+        </div>
+        <div class="status-row">
+            <span>Incident analysis endpoint</span>
+            <strong class="status-value">/api/incidents</strong>
+        </div>
+        <div class="status-row">
+            <span>Groq AI</span>
+            <strong class="status-value">Configured through backend</strong>
+        </div>
+        <div class="status-row">
+            <span>Hindsight memory</span>
+            <strong class="status-value">Configured through backend</strong>
+        </div>
+        <p class="small-muted" style="margin-top:16px">
+            Note: The health endpoint checks the Spring Boot application.
+            Groq and Hindsight are not independently tested by this page.
+        </p>
+    </div>
+</section>
+
+</main>
+
+<footer>Resolvia © 2026 · Intelligent incident response · Powered by Groq AI and Hindsight</footer>
+</div>
+</div>
+
+<script>
+const STORAGE_KEY = "resolvia_incident_history_v1";
+
+const form = document.getElementById("incidentForm");
+const analyzeButton = document.getElementById("analyzeButton");
+const result = document.getElementById("result");
+const message = document.getElementById("message");
+const analysisStatus = document.getElementById("analysisStatus");
+const copyButton = document.getElementById("copyButton");
+
+let latestAnalysis = "";
+let latestPlaybook = "";
+
+function getHistory() {
+    try {
+        const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        return Array.isArray(data) ? data : [];
+    } catch {
+        return [];
+    }
+}
+
+function saveHistory(history) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(history));
+}
+
+function isMemoryAssisted(analysis) {
+    return /relevant past memor|historical context|past incident|memory from/i.test(analysis);
+}
+
+function navigate(page) {
+    document.querySelectorAll(".page").forEach(section => {
+        section.classList.toggle("active", section.id === "page-" + page);
+    });
+
+    document.querySelectorAll(".nav-btn").forEach(button => {
+        button.classList.toggle("active", button.dataset.page === page);
+    });
+
+    const titles = {
+        overview: "Overview",
+        analyze: "Analyze Incident",
+        history: "Incident History",
+        memory: "Hindsight Memory",
+        playbooks: "Resolution Playbooks",
+        system: "System Status"
+    };
+
+    document.getElementById("topbarTitle").textContent = titles[page] || "Resolvia";
+
+    if (page === "overview") renderOverview();
+    if (page === "history") renderHistory();
+    if (page === "memory") renderMemory();
+    if (page === "playbooks") renderPlaybook();
+}
+
+document.querySelectorAll(".nav-btn").forEach(button => {
+    button.addEventListener("click", () => navigate(button.dataset.page));
+});
+
+document.querySelectorAll("[data-go]").forEach(button => {
+    button.addEventListener("click", () => navigate(button.dataset.go));
+});
+
+function renderOverview() {
+    const history = getHistory();
+    const services = new Set(history.map(item => item.service).filter(Boolean));
+    const memoryItems = history.filter(item => isMemoryAssisted(item.analysis));
+
+    document.getElementById("totalCount").textContent = history.length;
+    document.getElementById("memoryCount").textContent = memoryItems.length;
+    document.getElementById("serviceCount").textContent = services.size;
+
+    const recent = document.getElementById("recentActivity");
+    recent.replaceChildren();
+
+    if (!history.length) {
+        recent.textContent = "No incidents saved yet. Analyze your first incident to get started.";
+        recent.className = "activity-empty";
+        return;
+    }
+
+    recent.className = "";
+    history.slice(0, 5).forEach(item => {
+        const row = document.createElement("div");
+        row.className = "activity-item";
+
+        const title = document.createElement("strong");
+        title.textContent = item.service + " — " + item.error;
+
+        const date = document.createElement("span");
+        date.textContent = new Date(item.date).toLocaleString();
+
+        row.append(title, date);
+        row.addEventListener("click", () => openSavedIncident(item.id));
+        recent.appendChild(row);
+    });
+}
+
+function renderHistory() {
+    const history = getHistory();
+    const list = document.getElementById("historyList");
+    list.replaceChildren();
+
+    if (!history.length) {
+        const empty = document.createElement("div");
+        empty.className = "activity-empty";
+        empty.textContent = "No saved incidents yet. Analyze an incident to create your first record.";
+        list.appendChild(empty);
+        return;
+    }
+
+    history.forEach(item => {
+        const entry = document.createElement("div");
+        entry.className = "history-entry";
+
+        const details = document.createElement("div");
+        const title = document.createElement("h3");
+        title.textContent = item.service + " — " + item.error;
+
+        const description = document.createElement("p");
+        description.textContent = new Date(item.date).toLocaleString()
+            + (isMemoryAssisted(item.analysis) ? " · Memory context detected" : " · Analysis saved");
+
+        details.append(title, description);
+
+        const actions = document.createElement("div");
+        actions.className = "entry-actions";
+
+        const view = document.createElement("button");
+        view.className = "secondary-btn";
+        view.textContent = "View analysis";
+        view.addEventListener("click", () => openSavedIncident(item.id));
+
+        const remove = document.createElement("button");
+        remove.className = "danger-btn";
+        remove.textContent = "Delete";
+        remove.addEventListener("click", () => deleteIncident(item.id));
+
+        actions.append(view, remove);
+        entry.append(details, actions);
+        list.appendChild(entry);
+    });
+}
+
+function openSavedIncident(id) {
+    const item = getHistory().find(record => record.id === id);
+    if (!item) return;
+
+    latestAnalysis = item.analysis;
+    latestPlaybook = extractPlaybook(item.analysis);
+
+    navigate("analyze");
+
+    result.className = "analysis-box";
+    result.textContent = item.analysis;
+    analysisStatus.textContent = "Viewing saved analysis";
+    copyButton.disabled = false;
+
+    document.getElementById("service").value = item.service;
+    document.getElementById("error").value = item.error;
+    document.getElementById("description").value = item.description;
+}
+
+function deleteIncident(id) {
+    const updated = getHistory().filter(item => item.id !== id);
+    saveHistory(updated);
+    renderHistory();
+    renderOverview();
+    renderMemory();
+}
+
+document.getElementById("clearHistoryButton").addEventListener("click", () => {
+    if (!confirm("Delete all incident history saved in this browser? This will not delete Hindsight memories.")) return;
+
+    saveHistory([]);
+    renderHistory();
+    renderOverview();
+    renderMemory();
+    renderPlaybook();
+});
+
+function renderMemory() {
+    const items = getHistory().filter(item => isMemoryAssisted(item.analysis));
+    const list = document.getElementById("memoryList");
+    list.replaceChildren();
+
+    if (!items.length) {
+        const empty = document.createElement("div");
+        empty.className = "activity-empty";
+        empty.textContent = "No memory-assisted analyses saved yet. Submit a related incident to test memory recall.";
+        list.appendChild(empty);
+        return;
+    }
+
+    items.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "memory-card";
+
+        const title = document.createElement("h3");
+        title.textContent = item.service + " — " + item.error;
+
+        const description = document.createElement("p");
+        description.textContent = "Analyzed on " + new Date(item.date).toLocaleString()
+            + ". The returned AI analysis contains references to historical incident context.";
+
+        const button = document.createElement("button");
+        button.className = "secondary-btn";
+        button.textContent = "View analysis";
+        button.style.marginTop = "12px";
+        button.addEventListener("click", () => openSavedIncident(item.id));
+
+        card.append(title, description, button);
+        list.appendChild(card);
+    });
+}
+
+function extractPlaybook(analysis) {
+    const startMatch = analysis.match(/6\.\s*Suggested Resolutions/i);
+    if (!startMatch) return "";
+
+    const start = startMatch.index;
+    const remainder = analysis.slice(start);
+
+    const nextMatch = remainder.slice(startMatch[0].length)
+        .search(/7\.\s*Recommended Next Action/i);
+
+    return nextMatch >= 0
+        ? remainder.slice(0, startMatch[0].length + nextMatch).trim()
+        : remainder.trim();
+}
+
+function renderPlaybook() {
+    const history = getHistory();
+    const latest = history[0];
+    const content = document.getElementById("playbookContent");
+    const copyPlaybookButton = document.getElementById("copyPlaybookButton");
+
+    latestPlaybook = latest ? extractPlaybook(latest.analysis) : "";
+    content.replaceChildren();
+
+    if (!latestPlaybook) {
+        content.className = "placeholder";
+        const icon = document.createElement("div");
+        icon.className = "placeholder-icon";
+        icon.textContent = "☷";
+
+        const heading = document.createElement("strong");
+        heading.textContent = "No playbook available yet";
+
+        const description = document.createElement("p");
+        description.textContent = "Analyze an incident with a Suggested Resolutions section to see its playbook here.";
+
+        content.append(icon, heading, description);
+        copyPlaybookButton.disabled = true;
+        return;
+    }
+
+    content.className = "playbook-text";
+    content.textContent = latestPlaybook;
+    copyPlaybookButton.disabled = false;
+}
+
+document.getElementById("copyPlaybookButton").addEventListener("click", async () => {
+    if (!latestPlaybook) return;
+    try {
+        await navigator.clipboard.writeText(latestPlaybook);
+        document.getElementById("copyPlaybookButton").textContent = "Copied!";
+        setTimeout(() => {
+            document.getElementById("copyPlaybookButton").textContent = "Copy playbook";
+        }, 1800);
+    } catch {
+        alert("Unable to copy the playbook.");
+    }
+});
+
+async function checkBackend() {
+    const headerStatus = document.getElementById("headerStatus");
+    const headerDot = document.getElementById("headerDot");
+    const backendStatus = document.getElementById("backendStatus");
+    const backendCount = document.getElementById("backendCount");
+    const backendNote = document.getElementById("backendNote");
+
+    try {
+        const response = await fetch("/api/health");
+        if (!response.ok) throw new Error("Backend unavailable");
+
+        const text = await response.text();
+        headerStatus.textContent = "Backend connected";
+        headerDot.style.background = "var(--green)";
+        headerDot.style.boxShadow = "0 0 10px var(--green)";
+        backendStatus.textContent = "Online";
+        backendStatus.className = "status-value good";
+        backendCount.textContent = "Online";
+        backendCount.style.color = "var(--green)";
+        backendNote.textContent = text;
+
+    } catch (error) {
+        headerStatus.textContent = "Backend unavailable";
+        headerDot.style.background = "var(--red)";
+        headerDot.style.boxShadow = "0 0 10px var(--red)";
+        backendStatus.textContent = "Offline";
+        backendStatus.className = "status-value bad";
+        backendCount.textContent = "Offline";
+        backendCount.style.color = "var(--red)";
+        backendNote.textContent = "Could not reach /api/health";
+    }
+}
+
+document.getElementById("refreshStatusButton").addEventListener("click", checkBackend);
+
+document.getElementById("sampleButton").addEventListener("click", () => {
+    document.getElementById("service").value = "Payment Service";
+    document.getElementById("error").value = "Database connection timeout";
+    document.getElementById("description").value =
+        "Payment requests are failing because the application is waiting too long for available database connections. The connection pool may be full. The issue is affecting multiple payment requests. No fix has been applied yet.";
+
+    message.textContent = "Sample incident loaded. Click Analyze Incident to continue.";
+});
+
+/* NEW REPORT BUTTON: clear the form and current analysis */
+document.getElementById("newReportButton").addEventListener("click", () => {
+    // Clear all input fields.
+    form.reset();
+
+    // Clear the current analysis from the screen.
+    latestAnalysis = "";
+    latestPlaybook = "";
+
+    result.className = "placeholder";
+    result.innerHTML =
+        "<div class='placeholder-icon'>✧</div>" +
+        "<strong>Ready to investigate</strong>" +
+        "<p>Submit an incident to receive AI analysis, historical context and recommended investigation steps.</p>";
+
+    // Reset messages and buttons.
+    message.textContent = "";
+    analysisStatus.textContent = "Awaiting incident report";
+    copyButton.disabled = true;
+    copyButton.textContent = "Copy analysis";
+
+    // Put the cursor in the first field.
+    document.getElementById("service").focus();
+});
+
+form.addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const incident = {
+        service: document.getElementById("service").value.trim(),
+        error: document.getElementById("error").value.trim(),
+        description: document.getElementById("description").value.trim()
+    };
+
+    if (!incident.service || !incident.error || !incident.description) {
+        message.textContent = "Please complete all fields.";
+        return;
+    }
+
+    analyzeButton.disabled = true;
+    analyzeButton.textContent = "Investigating...";
+    message.textContent = "";
+    latestAnalysis = "";
+    latestPlaybook = "";
+    copyButton.disabled = true;
+
+    analysisStatus.textContent = "Analyzing incident...";
+    result.className = "placeholder";
+    result.innerHTML =
+        "<div class='placeholder-icon'>◌</div>" +
+        "<strong>Resolvia is investigating</strong>" +
+        "<p>Retrieving relevant context and generating incident analysis. Please wait...</p>";
+
+    try {
+        const response = await fetch("/api/incidents", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(incident)
+        });
+
+        const analysis = await response.text();
+
+        if (!response.ok) {
+            throw new Error(analysis || "Incident analysis failed.");
+        }
+
+        latestAnalysis = analysis;
+
+        const record = {
+            id: (window.crypto && crypto.randomUUID)
+                ? crypto.randomUUID()
+                : String(Date.now()) + Math.random().toString(16).slice(2),
+            service: incident.service,
+            error: incident.error,
+            description: incident.description,
+            analysis: analysis,
+            date: new Date().toISOString()
+        };
+
+        const history = getHistory();
+        history.unshift(record);
+
+        try {
+            saveHistory(history.slice(0, 100));
+        } catch (storageError) {
+            message.textContent = "Analysis succeeded, but browser history could not be saved. Your result is still visible.";
+        }
+
+        result.className = "analysis-box";
+        result.textContent = analysis;
+        analysisStatus.textContent = "Analysis completed";
+        copyButton.disabled = false;
+
+        renderOverview();
+        renderHistory();
+        renderMemory();
+        renderPlaybook();
+
+    } catch (error) {
+        result.className = "placeholder";
+        result.textContent = "Unable to complete the analysis. Please try again.";
+        analysisStatus.textContent = "Analysis failed";
+        message.textContent = "Error: " + error.message + " Check the backend and try again.";
+
+    } finally {
+        analyzeButton.disabled = false;
+        analyzeButton.textContent = "Analyze Incident →";
+    }
+});
+
+copyButton.addEventListener("click", async () => {
+    if (!latestAnalysis) return;
+
+    try {
+        await navigator.clipboard.writeText(latestAnalysis);
+        copyButton.textContent = "Copied!";
+        setTimeout(() => copyButton.textContent = "Copy analysis", 1800);
+    } catch {
+        message.textContent = "Unable to copy. Please select the analysis manually.";
+    }
+});
+
+// Initialize the dashboard.
+renderOverview();
+renderHistory();
+renderMemory();
+renderPlaybook();
+checkBackend();
+</script>
+</body>
+</html>

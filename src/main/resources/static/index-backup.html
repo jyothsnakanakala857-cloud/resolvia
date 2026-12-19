@@ -1,0 +1,571 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resolvia | Incident Intelligence</title>
+
+<style>
+:root {
+    --bg: #090e1b;
+    --panel: #111b2d;
+    --panel2: #0d1627;
+    --border: #253650;
+    --text: #edf3ff;
+    --muted: #91a2bb;
+    --accent: #62e2ce;
+    --green: #8ce8b2;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    background:
+        radial-gradient(ellipse at 15% 0%, #183b4938, transparent 40%),
+        var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+header {
+    height: 76px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    background: #090e1bdc;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: var(--accent);
+}
+
+.status {
+    color: var(--green);
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 12px var(--green);
+}
+
+main {
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 48px 28px;
+}
+
+.eyebrow {
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+}
+
+.hero {
+    margin-bottom: 36px;
+}
+
+.hero h1 {
+    font-size: clamp(30px, 4vw, 45px);
+    letter-spacing: -1.5px;
+    margin-bottom: 13px;
+}
+
+.hero p {
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 650px;
+    font-size: 16px;
+}
+
+.features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.feature {
+    border: 1px solid var(--border);
+    background: #111b2d99;
+    padding: 9px 14px;
+    border-radius: 30px;
+    font-size: 12px;
+    color: #b8c8dd;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: minmax(300px, 0.85fr) minmax(0, 1.15fr);
+    gap: 22px;
+    align-items: stretch;
+}
+
+.panel {
+    background: linear-gradient(145deg, #142139, #10192a);
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    padding: 27px;
+    min-width: 0;
+    box-shadow: 0 15px 45px #00000020;
+}
+
+.panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+h2 {
+    font-size: 19px;
+    letter-spacing: -0.3px;
+}
+
+.tag {
+    font-size: 10px;
+    color: var(--accent);
+    border: 1px solid #62e2ce55;
+    background: #62e2ce10;
+    padding: 6px 9px;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+
+label {
+    display: block;
+    margin: 19px 0 9px;
+    color: #c7d4e7;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 14px;
+    background: var(--panel2);
+    color: var(--text);
+    border: 1px solid #30435f;
+    border-radius: 9px;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    transition: border .2s, box-shadow .2s;
+}
+
+input:focus, textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px #62e2ce15;
+}
+
+input::placeholder, textarea::placeholder {
+    color: #667992;
+}
+
+textarea {
+    min-height: 145px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 21px;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    transition: .2s;
+}
+
+.analyze-btn {
+    flex: 1;
+    padding: 15px;
+    border-radius: 9px;
+    background: var(--accent);
+    color: #071b1c;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.analyze-btn:hover {
+    background: #8af2e3;
+    transform: translateY(-1px);
+}
+
+.analyze-btn:disabled {
+    opacity: .6;
+    cursor: wait;
+    transform: none;
+}
+
+.sample-btn {
+    padding: 14px;
+    border-radius: 9px;
+    border: 1px solid #3b506d;
+    color: #c6d5e8;
+    background: #19263b;
+    font-size: 12px;
+}
+
+.sample-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.message {
+    margin-top: 14px;
+    color: #ffad9d;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.analysis-panel {
+    display: flex;
+    flex-direction: column;
+}
+
+.analysis-heading {
+    padding-bottom: 19px;
+    border-bottom: 1px solid var(--border);
+}
+
+.analysis-content {
+    flex: 1;
+    min-height: 410px;
+    max-height: 650px;
+    overflow-y: auto;
+    padding: 20px 3px;
+    color: #d5e0f0;
+    font-size: 13px;
+    line-height: 1.85;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 370px;
+    color: var(--muted);
+    padding: 25px;
+}
+
+.placeholder-icon {
+    font-size: 36px;
+    margin-bottom: 18px;
+}
+
+.placeholder strong {
+    color: #dce8f8;
+    font-size: 16px;
+    margin-bottom: 9px;
+}
+
+.placeholder p {
+    max-width: 310px;
+    line-height: 1.7;
+    font-size: 13px;
+}
+
+.analysis-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 13px;
+    border-top: 1px solid var(--border);
+}
+
+.analysis-label {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.copy-btn {
+    background: #1b2a40;
+    border: 1px solid #344a67;
+    color: #c8d8ed;
+    border-radius: 7px;
+    padding: 8px 12px;
+    font-size: 11px;
+}
+
+.copy-btn:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+footer {
+    text-align: center;
+    padding: 24px;
+    border-top: 1px solid var(--border);
+    color: #71829b;
+    font-size: 11px;
+}
+
+@media(max-width: 850px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    .analysis-content {
+        max-height: 550px;
+    }
+}
+
+@media(max-width: 500px) {
+    header {
+        padding: 0 20px;
+    }
+
+    main {
+        padding: 35px 16px;
+    }
+
+    .panel {
+        padding: 19px;
+    }
+
+    .status {
+        font-size: 10px;
+    }
+
+    .actions {
+        flex-direction: column;
+    }
+
+    .sample-btn {
+        padding: 13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Resolvia.</div>
+    <div class="status">
+        <span class="status-dot"></span>
+        Incident Intelligence Agent
+    </div>
+</header>
+
+<main>
+
+    <section class="hero">
+        <div class="eyebrow">AI-powered incident intelligence</div>
+        <h1>Resolve incidents smarter.</h1>
+        <p>
+            Every incident holds a lesson. Resolvia remembers previous
+            failures, learns from investigations, and helps engineering
+            teams make smarter response decisions.
+        </p>
+
+        <div class="features">
+            <span class="feature">✦ AI-powered analysis</span>
+            <span class="feature">◈ Long-term incident memory</span>
+            <span class="feature">↗ Evidence-aware recommendations</span>
+        </div>
+    </section>
+
+    <section class="layout">
+
+        <div class="panel">
+            <div class="panel-heading">
+                <h2>Report an Incident</h2>
+                <span class="tag">NEW REPORT</span>
+            </div>
+
+            <form id="incidentForm">
+
+                <label for="service">Affected Service</label>
+                <input id="service" type="text"
+                    placeholder="e.g. Payment Service" required>
+
+                <label for="error">Error Message</label>
+                <input id="error" type="text"
+                    placeholder="e.g. Database connection timeout" required>
+
+                <label for="description">Incident Description</label>
+                <textarea id="description"
+                    placeholder="Describe the symptoms, impact and what happened..."
+                    required></textarea>
+
+                <div class="actions">
+                    <button type="submit" class="analyze-btn" id="analyzeButton">
+                        Analyze Incident →
+                    </button>
+
+                    <button type="button" class="sample-btn" id="sampleButton">
+                        Try sample
+                    </button>
+                </div>
+
+                <p class="message" id="message" role="alert"></p>
+            </form>
+        </div>
+
+        <div class="panel analysis-panel">
+
+            <div class="panel-heading analysis-heading">
+                <h2>AI Incident Analysis</h2>
+                <span class="tag">GROQ + HINDSIGHT</span>
+            </div>
+
+            <div id="result" class="placeholder" aria-live="polite">
+                <div class="placeholder-icon">✧</div>
+                <strong>Ready to investigate</strong>
+                <p>
+                    Submit an incident to receive AI-powered analysis,
+                    historical context and recommended investigation steps.
+                </p>
+            </div>
+
+            <div class="analysis-toolbar">
+                <span class="analysis-label" id="analysisStatus">
+                    Awaiting incident report
+                </span>
+                <button type="button" class="copy-btn" id="copyButton" disabled>
+                    Copy analysis
+                </button>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    Resolvia © 2026 · Intelligent incident response · Powered by Groq AI and Hindsight
+</footer>
+
+<script>
+const form = document.getElementById("incidentForm");
+const button = document.getElementById("analyzeButton");
+const result = document.getElementById("result");
+const message = document.getElementById("message");
+const status = document.getElementById("analysisStatus");
+const copyButton = document.getElementById("copyButton");
+
+let latestAnalysis = "";
+
+document.getElementById("sampleButton").addEventListener("click", () => {
+    document.getElementById("service").value = "Payment Service";
+    document.getElementById("error").value = "Database connection timeout";
+    document.getElementById("description").value =
+        "Payment requests are failing because the application is waiting too long for available database connections. The connection pool may be full.";
+
+    message.textContent = "Sample incident loaded. Click Analyze Incident to continue.";
+});
+
+form.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const incident = {
+        service: document.getElementById("service").value.trim(),
+        error: document.getElementById("error").value.trim(),
+        description: document.getElementById("description").value.trim()
+    };
+
+    if (!incident.service || !incident.error || !incident.description) {
+        message.textContent = "Please complete all fields.";
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Investigating...";
+    message.textContent = "";
+    latestAnalysis = "";
+    copyButton.disabled = true;
+
+    status.textContent = "Analyzing incident...";
+    result.className = "placeholder";
+    result.innerHTML =
+        "<div class='placeholder-icon'>◌</div>" +
+        "<strong>Resolvia is investigating</strong>" +
+        "<p>Retrieving relevant context and generating incident analysis. Please wait...</p>";
+
+    try {
+        const response = await fetch("/api/incidents", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(incident)
+        });
+
+        const analysis = await response.text();
+
+        if (!response.ok) {
+            throw new Error(analysis || "Incident analysis failed.");
+        }
+
+        latestAnalysis = analysis;
+
+        result.className = "analysis-content";
+        result.textContent = analysis;
+
+        status.textContent = "Analysis completed";
+        copyButton.disabled = false;
+
+    } catch (error) {
+        result.className = "placeholder";
+        result.textContent = "Unable to complete the analysis. Please try again.";
+
+        status.textContent = "Analysis failed";
+        message.textContent =
+            "Error: " + error.message +
+            " Check the backend and try again.";
+
+    } finally {
+        button.disabled = false;
+        button.textContent = "Analyze Incident →";
+    }
+});
+
+copyButton.addEventListener("click", async () => {
+    if (!latestAnalysis) return;
+
+    try {
+        await navigator.clipboard.writeText(latestAnalysis);
+        copyButton.textContent = "Copied!";
+        setTimeout(() => {
+            copyButton.textContent = "Copy analysis";
+        }, 1800);
+    } catch {
+        message.textContent = "Unable to copy. Please select the analysis manually.";
+    }
+});
+</script>
+
+</body>
+</html>
